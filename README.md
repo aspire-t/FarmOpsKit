@@ -1,5 +1,7 @@
 # FarmOpsKit
 
+[中文](README.zh-CN.md)
+
 Learning project. The goal is to practice the full loop of **perception → decision → execution → verification → governance**, not to earn in-app rewards.
 
 ## Safety boundaries
