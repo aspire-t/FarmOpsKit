@@ -21,7 +21,7 @@ rules:
   - id: trade_risk
     when:
       any_of:
-        - title_contains_any: ["下单", "购买", "付款", "支付", "加购", "加入购物车", "签约", "开会员", "免密", "充值"]
+        - title_contains_any: ["下单", "购买", "付款", "加购", "加入购物车", "签约", "开会员", "免密", "充值"]
         - action_any: ["去购买", "去下单", "立即支付", "去付款"]
     kind: OTHER
     reason: "交易或承诺类，跳过"

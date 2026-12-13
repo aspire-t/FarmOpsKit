@@ -31,7 +31,7 @@ python3 -m pip install -e '.[test]'
 | Phase | Status | Content |
 |---|---|---|
 | 0 | done | Skeleton, config, device adapters, read-only fixture recorder |
-| 1 | pending | Offline parser / scanner / classifier with fixture-based tests |
+| 1 | done | Offline parser / scanner / classifier with fixture-based tests |
 | 2 | pending | Real-device read-only integration |
 | 3 | pending | One browse executor + numeric-anchor verification |
 | 4 | pending | Budget, blacklist, safety halt and run reports |
