@@ -1,0 +1,10 @@
+# Module entry points. Markers are placeholders until calibrated on a real device.
+taobao_farm:
+  package: com.taobao.taobao
+  activity: null
+  markers: ["芭芭农场", "集肥料", "任务"]
+
+alipay_farm:
+  package: com.eg.android.AlipayGphone
+  activity: null
+  markers: ["芭芭农场", "肥料", "任务"]

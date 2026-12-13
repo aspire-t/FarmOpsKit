@@ -30,6 +30,7 @@ class ScreenSnapshot:
     elements: tuple[UIElement, ...]
     raw_xml: str
     source: str = "device"
+    image_path: str | None = None
 
     def texts(self) -> tuple[str, ...]:
         return tuple(e.text.strip() for e in self.elements if e.text.strip())
@@ -46,7 +47,9 @@ def _as_bool(value: str | None) -> bool:
     return (value or "").strip().lower() == "true"
 
 
-def parse_dump(xml: str, *, source: str = "device") -> ScreenSnapshot:
+def parse_dump(
+    xml: str, *, source: str = "device", image_path: str | None = None
+) -> ScreenSnapshot:
     """Flatten a uiautomator XML dump into ordered UIElement records."""
     root = ET.fromstring(xml)
     elements: list[UIElement] = []
@@ -75,4 +78,6 @@ def parse_dump(xml: str, *, source: str = "device") -> ScreenSnapshot:
             walk(node, path)
 
     walk(root, "")
-    return ScreenSnapshot(elements=tuple(elements), raw_xml=xml, source=source)
+    return ScreenSnapshot(
+        elements=tuple(elements), raw_xml=xml, source=source, image_path=image_path
+    )

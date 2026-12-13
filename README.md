@@ -53,4 +53,4 @@ PYTHONPATH=src python3 -m farmops.cli --serial <serial> --live --rounds 1
 | 2 | code done | Orchestrator + CLI in replay mode; real-device validation pending |
 | 3 | done | One browse executor + numeric-anchor verification |
 | 4 | done | Budget, blacklist, safety halt and run reports |
-| 5 | pending | Separate Alipay navigator and OCR anchor reader |
+| 5 | code done | Alipay navigator + OCR fallback; entry markers need real-device calibration |
