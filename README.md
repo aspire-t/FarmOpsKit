@@ -32,7 +32,7 @@ python3 -m pip install -e '.[test]'
 |---|---|---|
 | 0 | done | Skeleton, config, device adapters, read-only fixture recorder |
 | 1 | done | Offline parser / scanner / classifier with fixture-based tests |
-| 2 | pending | Real-device read-only integration |
+| 2 | code done | Orchestrator + CLI in replay mode; real-device validation pending |
 | 3 | done | One browse executor + numeric-anchor verification |
-| 4 | pending | Budget, blacklist, safety halt and run reports |
+| 4 | done | Budget, blacklist, safety halt and run reports |
 | 5 | pending | Separate Alipay navigator and OCR anchor reader |
