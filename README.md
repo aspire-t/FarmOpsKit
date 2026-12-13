@@ -26,6 +26,22 @@ python3 -m pip install -e '.[device]'   # only when connecting a real device
 python3 -m pip install -e '.[test]'
 ```
 
+## Usage
+
+```bash
+# replay a recorded fixture (no device, no taps)
+PYTHONPATH=src python3 -m farmops.cli --fixture fixtures/farm_list --rounds 2
+
+# record a fixture: navigate by hand first, then run (read-only)
+python3 scripts/record_fixture.py --name farm_list
+
+# real device, defaults to dry run (no taps)
+PYTHONPATH=src python3 -m farmops.cli --serial <serial> --rounds 3
+
+# explicit live mode
+PYTHONPATH=src python3 -m farmops.cli --serial <serial> --live --rounds 1
+```
+
 ## Phases
 
 | Phase | Status | Content |

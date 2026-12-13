@@ -14,5 +14,8 @@ device = ["uiautomator2>=3.0.0"]
 ocr = ["pytesseract>=0.3.10"]
 test = ["pytest>=8.0"]
 
+[project.scripts]
+farmops = "farmops.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
