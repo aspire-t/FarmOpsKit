@@ -1,0 +1,7 @@
+patterns:
+  - name: fertilizer
+    regex: '肥料\s*[:：]?\s*(\d+)'
+  - name: coins
+    regex: '金币\s*[:：]?\s*(\d+)'
+  - name: progress
+    regex: '[（(]\s*(\d+)\s*/\s*(\d+)\s*[）)]'

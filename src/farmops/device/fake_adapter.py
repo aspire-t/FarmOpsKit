@@ -31,3 +31,6 @@ class FakeAdapter:
 
     def foreground_package(self) -> str:
         return "fake.adapter"
+
+    def back(self) -> None:
+        self.actions.append(("back",))

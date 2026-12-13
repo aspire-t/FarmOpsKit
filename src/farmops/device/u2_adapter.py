@@ -32,3 +32,6 @@ class U2Adapter:
 
     def foreground_package(self) -> str:
         return self._device.app_current().get("package", "")
+
+    def back(self) -> None:
+        self._device.press("back")

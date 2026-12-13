@@ -24,3 +24,6 @@ class DeviceAdapter(Protocol):
 
     def foreground_package(self) -> str:
         ...
+
+    def back(self) -> None:
+        ...
