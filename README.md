@@ -1,0 +1,38 @@
+# FarmOpsKit
+
+Learning project. The goal is to practice the full loop of **perception → decision → execution → verification → governance**, not to earn in-app rewards.
+
+## Safety boundaries
+
+- Default is read-only (`dry_run: true` in `config/settings.yaml`). Real taps require an explicit `--live` flag in later phases.
+- No captcha handling: detection halts the run and hands control back to a human.
+- No order / cart / follow / invite / authorization / payment actions.
+- Use a throwaway account only. `runs/` and fixture screenshots are gitignored.
+
+This project does not condone violating the terms of service of any app. It exists as an engineering exercise; keep frequency low and stop on any verification prompt.
+
+## Layout
+
+- `config/rules.yaml` — ordered task classification rules; first match wins, unmatched is skipped.
+- `config/settings.yaml` — budgets, limits and safety switches.
+- `src/farmops/device/` — `DeviceAdapter` protocol plus `uiautomator2` and replay implementations.
+- `scripts/record_fixture.py` — records one screen as XML + screenshot + metadata, without tapping anything.
+
+## Install
+
+```bash
+python3 -m pip install -e .
+python3 -m pip install -e '.[device]'   # only when connecting a real device
+python3 -m pip install -e '.[test]'
+```
+
+## Phases
+
+| Phase | Status | Content |
+|---|---|---|
+| 0 | done | Skeleton, config, device adapters, read-only fixture recorder |
+| 1 | pending | Offline parser / scanner / classifier with fixture-based tests |
+| 2 | pending | Real-device read-only integration |
+| 3 | pending | One browse executor + numeric-anchor verification |
+| 4 | pending | Budget, blacklist, safety halt and run reports |
+| 5 | pending | Separate Alipay navigator and OCR anchor reader |

@@ -1,0 +1,3 @@
+"""FarmOpsKit: a learning project for UI automation architecture."""
+
+__version__ = "0.1.0"

@@ -1,0 +1,77 @@
+version: 1
+
+# Ordered rules. First match wins. Predicates inside one "when" are ANDed;
+# "any_of" is a list of predicate groups, any one of which may match.
+# Unmatched tasks fall through to "default" and are skipped.
+rules:
+  - id: done_button
+    when:
+      action_any: ["已完成", "已领取", "已获得", "已签到"]
+    kind: DONE
+    reason: "按钮已完结"
+
+  - id: captcha
+    when:
+      any_of:
+        - title_contains_any: ["验证码", "滑动验证", "安全验证", "人机验证"]
+        - action_contains_any: ["验证", "安全校验"]
+    kind: BLOCKED
+    reason: "疑似验证页面，立即停止并交人工"
+
+  - id: trade_risk
+    when:
+      any_of:
+        - title_contains_any: ["下单", "购买", "付款", "支付", "加购", "加入购物车", "签约", "开会员", "免密", "充值"]
+        - action_any: ["去购买", "去下单", "立即支付", "去付款"]
+    kind: OTHER
+    reason: "交易或承诺类，跳过"
+
+  - id: invite_risk
+    when:
+      title_contains_any: ["邀请好友", "拉好友", "助力", "分享给好友", "授权", "登录", "绑定"]
+    kind: OTHER
+    reason: "邀请或授权类，跳过"
+
+  - id: game
+    when:
+      title_contains_any: ["去玩", "玩游戏", "挑战", "抽奖", "合成", "赛车", "小游戏", "刮刮乐"]
+    kind: GAME
+    reason: "游戏类，跳过"
+
+  - id: reading
+    when:
+      title_contains_any: ["看小说", "听书", "有声小说", "书城", "阅读赚钱"]
+    kind: OTHER
+    reason: "阅读/听书类，标题带浏览但落地不是浏览，跳过"
+
+  - id: third_party
+    when:
+      any_of:
+        - title_contains_any: ["打开支付宝", "打开抖音", "打开京东", "第三方", "下载App", "安装App"]
+        - action_any: ["去打开", "去下载"]
+    kind: THIRD_PARTY
+    reason: "跳出本体或第三方 App，跳过"
+
+  - id: static_browse
+    when:
+      title_contains_any: ["沉浸看", "静置", "看严选推荐商品", "看商品"]
+    kind: STATIC
+    reason: "静置型浏览"
+
+  - id: search_browse
+    when:
+      any_of:
+        - title_contains_any: ["搜索指定商品", "搜一搜", "语音搜索", "AI搜索"]
+        - action_any: ["去搜索"]
+    kind: SEARCH
+    reason: "搜索型浏览"
+
+  - id: generic_browse
+    when:
+      action_any: ["去浏览", "去逛逛", "逛一逛", "去完成", "去查看"]
+    kind: BROWSE
+    reason: "通用浏览任务"
+
+default:
+  kind: OTHER
+  reason: "未命中任何规则，按拿不准就跳过处理"
